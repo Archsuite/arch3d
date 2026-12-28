@@ -2101,3 +2101,218 @@ code {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   ArchSuite Design System Harmonization (getarchsuite.com)
+   Rectilinear architectural grid, hairline borders, zero drop-shadow bloat
+   ========================================================================== */
+:root {
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* Official Website Migration Notice Bar (just below sticky navbar) */
+.migration-notice-bar {
+  margin-top: 68px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 10px 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.migration-notice-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.migration-notice-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.45;
+}
+
+.migration-notice-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+
+.migration-notice-copy a {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.migration-notice-copy a:hover {
+  color: var(--accent-primary);
+}
+
+.migration-notice-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: var(--accent-primary);
+  padding: 6px 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+[data-theme="dark"] .migration-notice-cta {
+  color: #0D0E10;
+}
+
+.migration-notice-cta:hover {
+  background: var(--btn-black-hover);
+}
+
+/* Adjust hero top padding since the migration bar sits right above it */
+.hero-onda-section {
+  padding-top: 44px !important;
+}
+
+/* Sharp rectilinear buttons matching ArchSuite */
+.btn,
+.pill-btn,
+.window-action-btn,
+.theme-toggle-btn {
+  border-radius: 0px !important;
+}
+
+.btn-primary,
+.pill-btn-black {
+  background: var(--accent-primary) !important;
+  border-color: var(--accent-primary) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .pill-btn-black {
+  color: #0D0E10 !important;
+}
+
+.btn-primary:hover,
+.pill-btn-black:hover {
+  background: var(--btn-black-hover) !important;
+  border-color: var(--btn-black-hover) !important;
+}
+
+.btn-outline,
+.btn-secondary,
+.pill-btn-outline {
+  background: transparent !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+.btn-outline:hover,
+.btn-secondary:hover,
+.pill-btn-outline:hover {
+  border-color: var(--text-primary) !important;
+  background: transparent !important;
+}
+
+.hero-brand-pill,
+.section-tag,
+.ifc4-badge-pill {
+  border-radius: 0px !important;
+  font-family: var(--font-mono) !important;
+  border-color: var(--border-subtle) !important;
+  background: var(--bg-card) !important;
+}
+
+.ifc4-badge-pill:hover {
+  border-color: var(--accent-primary) !important;
+}
+
+/* Sharp hairline editorial cards (ArchSuite style) */
+.app-ui-frame,
+.gallery-card,
+.lod-num-card,
+.cta-banner,
+.smartscreen-notice,
+.plugin-card,
+.status-column,
+.about-card,
+.support-card,
+.community-card {
+  border-radius: 0px !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-card) !important;
+  box-shadow: none !important;
+}
+
+.gallery-card:hover,
+.lod-num-card:hover,
+.plugin-card:hover,
+.support-card:hover,
+.community-card:hover {
+  border-color: var(--accent-primary) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.lod-num-card.active {
+  border-color: var(--accent-primary) !important;
+}
+
+.app-window-bar,
+.gallery-card .window-header {
+  background: var(--bg-secondary) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.capabilities-list {
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.capabilities-list-row {
+  border-color: var(--border-subtle) !important;
+}
+
+.footer {
+  background: var(--bg-secondary) !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-subtle) !important;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 768px) {
+  .migration-notice-bar {
+    margin-top: 64px;
+    padding: 12px 0;
+  }
+  .migration-notice-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}

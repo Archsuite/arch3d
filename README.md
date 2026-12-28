@@ -8,7 +8,8 @@
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-2563eb?style=flat-square)](LICENSE)
 [![Schema: IFC4](https://img.shields.io/badge/Schema-IFC4_ISO_10303--21-0ea5e9?style=flat-square)](https://technical.buildingsmart.org/standards/ifc/)
 [![buildingSMART Validation](https://img.shields.io/badge/buildingSMART_Validation-IFC4_RV1.2_Passed-16a34a?style=flat-square)](https://validate.buildingsmart.org/)
-[![Web Studio](https://img.shields.io/badge/Web_Studio-Live_Preview-10b981?style=flat-square&logo=webassembly&logoColor=white)](https://dsalesarchitect.github.io/arch3d/)
+[![Official Website](https://img.shields.io/badge/Official_Website-www.getarchsuite.com-1D4E6B?style=flat-square)](https://www.getarchsuite.com)
+[![Web Studio](https://img.shields.io/badge/Web_Studio-Live_Preview-10b981?style=flat-square&logo=webassembly&logoColor=white)](https://archsuite.github.io/arch3d/)
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/dsalesarchitect)
 [![PayPal](https://img.shields.io/badge/Donate-PayPal-00457c?style=flat-square&logo=paypal&logoColor=white)](https://www.paypal.com/ncp/payment/PXBTVNQLUWF66)
 [![YouTube](https://img.shields.io/badge/YouTube-%40OpenSourceArchitecture-ff0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@OpenSourceArchitecture)
@@ -43,6 +44,12 @@
 </table>
 
 </div>
+
+> [!IMPORTANT]
+> **Official Website Moving to [www.getarchsuite.com](https://www.getarchsuite.com)**
+> Within the next **1–2 months**, this GitHub landing page will move to our official website at **[https://www.getarchsuite.com](https://www.getarchsuite.com)** — home to **Arch3D**, **Arch2D**, **ArchTrack**, desktop installers, and optional plugins.
+>
+> **This GitHub landing page will continue functioning until further notice** before any removal.
 
 > [!WARNING]
 > **Project Status: Active Development**
