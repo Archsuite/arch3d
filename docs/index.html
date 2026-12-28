@@ -3,1015 +3,153 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arch3D — Free BIM Authoring Application (Open-Source Core)</title>
-  
-  <!-- SEO & Social Meta Tags -->
-  <meta name="description" content="Arch3D is a fast, lightweight BIM authoring platform powered by a pure Rust engine and hardware OpenGL viewports. Clean-room implementation reading .dwg/.dxf via acadrust, .skp via openskp, and supporting openBIM IFC schemas (IFC2x3, IFC4, IFC4x3).">
-  <meta name="keywords" content="Arch3D, Rust CAD, Rust BIM, IFC4, Building Information Modeling, OpenBIM, DWG, DXF, SketchUp SKP, Architectural Software">
-  <meta name="author" content="Dsales Architect">
-
-  <meta property="og:title" content="Arch3D — Free BIM Authoring Application (Open-Source Core)">
-  <meta property="og:description" content="Fast, lightweight BIM authoring platform powered by a pure Rust engine and hardware OpenGL. Ingests DWG/DXF via acadrust, SKP via openskp, and supports IFC schemas (IFC2x3, IFC4, IFC4x3).">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="logo.png">
-
-  <!-- Favicon -->
+  <title>Arch3D — Live Preview</title>
+  <meta name="description" content="Launch Arch3D Live Preview in your browser or download desktop installers from www.getarchsuite.com.">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --border: #dfddd6;
+      --text: #141413;
+      --muted: #575550;
+      --primary: #1d4e6b;
+      --primary-hover: #163c54;
+      --primary-text: #ffffff;
+      --secondary-hover: #141413;
+    }
 
-  <!-- Google Fonts: Bricolage Grotesque, Plus Jakarta Sans & IBM Plex Mono (ArchSuite Design System) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d0e10;
+        --surface: #15171a;
+        --border: #272b30;
+        --text: #f3f2ee;
+        --muted: #9a9891;
+        --primary: #6ba3c4;
+        --primary-hover: #7fb4d3;
+        --primary-text: #0d0e10;
+        --secondary-hover: #f3f2ee;
+      }
+    }
 
-  <link rel="stylesheet" href="styles.css?v=20261228a">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .accent {
+      color: var(--primary);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--secondary-hover);
+    }
+
+    @media (max-width: 420px) {
+      .card {
+        padding: 32px 22px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <main class="card">
+    <img src="logo.png" alt="Arch3D Logo" class="logo">
+    <h1>Arch<span class="accent">3D</span></h1>
+    <p class="subtitle">Live Preview</p>
 
-  <!-- Navigation Bar -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <a href="#" class="brand">
-        <img src="logo.png" alt="Arch3D Logo" class="brand-logo-img">
-        <span>ARCH<span class="brand-accent">3D</span></span>
-      </a>
-
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#gallery" class="nav-link">Interface</a></li>
-        <li><a href="#capabilities" class="nav-link">Capabilities</a></li>
-        <li><a href="#plugins" class="nav-link">Plugins</a></li>
-        <li><a href="#community" class="nav-link">Community</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#support" class="nav-link">Support</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <button id="themeToggleBtn" class="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle visual theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-        <a href="https://www.youtube.com/@OpenSourceArchitecture" target="_blank" rel="noopener" class="btn btn-outline btn-sm" title="Official YouTube Channel" style="color: #ff4444; border-color: rgba(255, 68, 68, 0.4);">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-          </svg>
-          YouTube
-        </a>
-        <a href="https://www.getarchsuite.com" target="_blank" rel="noopener" class="btn btn-outline btn-sm" title="Official ArchSuite Website">
-          www.getarchsuite.com ↗
-        </a>
-        <a href="https://github.com/Archsuite/arch3d" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-          </svg>
-          GitHub
-        </a>
-        <a href="https://www.getarchsuite.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm" title="Download Arch3D at www.getarchsuite.com">Download</a>
-        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </div>
+    <div class="actions">
+      <a href="app.html" class="btn btn-primary">Launch in Browser</a>
+      <a href="https://www.getarchsuite.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download at www.getarchsuite.com</a>
     </div>
-  </header>
-
-  <!-- Official Website Transition Notice Banner -->
-  <div class="migration-notice-bar" role="region" aria-label="Official website announcement">
-    <div class="container migration-notice-inner">
-      <div class="migration-notice-copy">
-        <span class="migration-notice-tag">Notice</span>
-        <span>
-          Within the next <strong>1–2 months</strong>, this page will be moving to our official website at
-          <a href="https://www.getarchsuite.com" target="_blank" rel="noopener">www.getarchsuite.com</a>.
-          This GitHub landing page will remain live and functioning until further notice.
-        </span>
-      </div>
-      <a href="https://www.getarchsuite.com" target="_blank" rel="noopener" class="migration-notice-cta">
-        Visit Official Website →
-      </a>
-    </div>
-  </div>
-
-  <!-- Hero Section (ArchSuite Design System) -->
-  <section class="hero-onda-section" id="heroSection">
-    <div class="hero-onda-container">
-      <!-- Main Asymmetrical Split Grid -->
-      <div class="hero-onda-body">
-        <!-- Left Column: Big Headline -->
-        <div class="hero-onda-title-box">
-          <div class="hero-brand-pill">
-            <img src="logo.png" alt="Arch3D" style="width: 18px; height: 18px; border-radius: 4px;">
-            <span>Arch3D BIM Platform</span>
-          </div>
-          <h1 class="hero-onda-title">
-            Free Desktop BIM<br>
-            with Open-Source Core
-          </h1>
-          <div class="hero-onda-tagline">
-            Tailored for Architects, Engineers, &amp; Designers
-          </div>
-        </div>
-
-        <!-- Right Column: Pill Actions + buildingSMART Badge -->
-        <div class="hero-onda-info-box">
-          <div class="hero-onda-actions" style="flex-direction: column; align-items: flex-start; gap: 10px;">
-            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-              <a href="app.html" class="pill-btn pill-btn-black">
-                <span>Launch in Browser</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </a>
-              <a href="#support" class="pill-btn pill-btn-outline">
-                <span>Support Development</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                </svg>
-              </a>
-              <a href="https://www.getarchsuite.com" target="_blank" rel="noopener" class="pill-btn pill-btn-outline">
-                <span>Official Website</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </a>
-              <a href="https://github.com/Archsuite/arch3d" target="_blank" rel="noopener" class="pill-btn pill-btn-outline">
-                <span>Community Core</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </a>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-              <a href="https://www.getarchsuite.com" target="_blank" rel="noopener" class="pill-btn pill-btn-outline" title="Download Arch3D for Windows 11 / Windows 10 at www.getarchsuite.com">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M3 4.5L11.2 3.3V11.3H3V4.5ZM12.3 3.1L21 1.8V11.3H12.3V3.1ZM3 12.4H11.2V20.5L3 19.3V12.4ZM12.3 12.4H21V22L12.3 20.7V12.4Z"/>
-                </svg>
-                <span>Windows 11 / 10</span>
-              </a>
-              <a href="https://www.getarchsuite.com" target="_blank" rel="noopener" class="pill-btn pill-btn-outline" title="Download Arch3D for Linux at www.getarchsuite.com">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2C9.5 2 8 3.9 8 6.5C8 7.8 8.3 8.9 8.1 9.8C7.6 11.4 5.5 13.5 5.2 16.2C5 17.8 5.6 19.2 6.8 20C6.4 20.4 6.2 21 6.5 21.4C7 22 8.7 22 9.8 21.7C10.5 21.5 11.2 21.5 12 21.5C12.8 21.5 13.5 21.5 14.2 21.7C15.3 22 17 22 17.5 21.4C17.8 21 17.6 20.4 17.2 20C18.4 19.2 19 17.8 18.8 16.2C18.5 13.5 16.4 11.4 15.9 9.8C15.7 8.9 16 7.8 16 6.5C16 3.9 14.5 2 12 2ZM10.4 6.2C10.8 6.2 11.1 6.6 11.1 7C11.1 7.4 10.8 7.8 10.4 7.8C10 7.8 9.7 7.4 9.7 7C9.7 6.6 10 6.2 10.4 6.2ZM13.6 6.2C14 6.2 14.3 6.6 14.3 7C14.3 7.4 14 7.8 13.6 7.8C13.2 7.8 12.9 7.4 12.9 7C12.9 6.6 13.2 6.2 13.6 6.2ZM12 8.2C12.9 8.2 13.7 8.7 13.7 9.2C13.7 9.7 12.6 10.2 12 10.2C11.4 10.2 10.3 9.7 10.3 9.2C10.3 8.7 11.1 8.2 12 8.2ZM12 11.6C13.6 11.6 15.3 13.4 15.5 16.1C15.6 17.7 14.7 19.1 12 19.1C9.3 19.1 8.4 17.7 8.5 16.1C8.7 13.4 10.4 11.6 12 11.6Z"/>
-                </svg>
-                <span>Linux</span>
-              </a>
-              <a href="https://www.getarchsuite.com" target="_blank" rel="noopener" class="pill-btn pill-btn-outline" title="Download Arch3D for macOS at www.getarchsuite.com">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.1 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
-                </svg>
-                <span>macOS</span>
-              </a>
-            </div>
-          </div>
-
-          <div style="margin-top: 2px; display: flex; justify-content: flex-start;">
-            <a href="reports/buildingsmart-ifc4-validation-report.pdf" target="_blank" rel="noopener" class="ifc4-badge-pill" title="View Official buildingSMART IFC4 Validation Report (PDF)">
-              <span class="ifc4-badge-icon">
-                <img src="images/buildingsmart-mark.svg" alt="" width="30" height="30">
-                <span class="ifc4-badge-check" aria-hidden="true">✓</span>
-              </span>
-              <span class="ifc4-badge-text">
-                <strong>buildingSMART IFC4</strong>
-                <span>ReferenceView V1.2 · Validated</span>
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Real Live 3D Model Viewport — Seamless Soft Transition -->
-    <div class="container hero-viewport-wrap" id="viewport" style="position: relative; z-index: 2;">
-      <div class="app-ui-frame">
-        <div class="app-window-bar">
-          <div class="window-title">
-            <img src="logo.png" alt="" class="window-title-icon">
-            <span>Arch3D Studio — <strong>Sample Bungalow</strong> (Sample Project)</span>
-          </div>
-          <div class="window-actions">
-            <a href="app.html?theme=light" id="fullWindowBtn" target="_blank" class="window-action-btn" title="Open in Full Browser Window">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <polyline points="9 21 3 21 3 15"></polyline>
-                <line x1="21" y1="3" x2="14" y2="10"></line>
-                <line x1="3" y1="21" x2="10" y2="14"></line>
-              </svg>
-              Full Window
-            </a>
-          </div>
-        </div>
-        <div class="app-viewport-body">
-          <iframe 
-            src="app.html?embed=1&amp;theme=light" 
-            class="app-live-iframe" 
-            id="appIframe" 
-            title="Arch3D Web Studio — Commercial Office Building (Sample Project)"
-            allow="fullscreen; cross-origin-isolated"
-          ></iframe>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Screenshot Visual Interface Gallery -->
-  <section class="section" id="gallery">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">Workspace Interface</div>
-        <h2 class="section-title">Design for simpler workflow and automations</h2>
-        <p>A familiar ribbon layout, structured project tree, high-speed multi-viewport panes, and real-time parameter inspectors.</p>
-      </div>
-
-      <div class="gallery-grid reveal-stagger">
-        <!-- Visual 1: Dark Mode Triple-Split Studio -->
-        <div class="gallery-card">
-          <div class="window-header">
-            <div class="window-dots">
-              <span class="window-dot"></span>
-              <span class="window-dot"></span>
-              <span class="window-dot"></span>
-            </div>
-            <span class="window-title">Arch3D — Sheet Layout Desk (A101 Floor Plan, 3D &amp; Elevation)</span>
-          </div>
-          <div class="gallery-img-wrapper">
-            <img src="images/arch3d-multi-view-dark.png" alt="Arch3D Dark Mode Sheet Layout Desk" class="gallery-img" loading="lazy">
-          </div>
-          <div class="gallery-info">
-            <h3 class="gallery-title">Sheet Layout Desk &amp; Multi-View Titleblock</h3>
-            <p class="gallery-desc">Interactive A1 paper sheet desk with freely movable and resizable Floor Plan, 3D axonometric, and Front Elevation viewports with automatic titleblock and vector PDF export.</p>
-          </div>
-        </div>
-
-        <!-- Visual 2: Precision Daytime Coordination Desk -->
-        <div class="gallery-card">
-          <div class="window-header">
-            <div class="window-dots">
-              <span class="window-dot"></span>
-              <span class="window-dot"></span>
-              <span class="window-dot"></span>
-            </div>
-            <span class="window-title">Arch3D — Daytime High-Contrast Coordination Desk</span>
-          </div>
-          <div class="gallery-img-wrapper">
-            <img src="images/arch3d-multi-view-light.png" alt="Arch3D Light Mode Elevation & 3D Split" class="gallery-img" loading="lazy">
-          </div>
-          <div class="gallery-info">
-            <h3 class="gallery-title">Live Plan, 3D &amp; Section Coordination</h3>
-            <p class="gallery-desc">Triple-pane coordination studio displaying synchronized Floor Plan with room tags and dimensions, 3D residential bungalow with sectional garage door, and live Section 1 cut.</p>
-          </div>
-        </div>
-
-        <!-- Visual 3: Rooftop Penthouse & Glazing -->
-        <div class="gallery-card">
-          <div class="window-header">
-            <div class="window-dots">
-              <span class="window-dot"></span>
-              <span class="window-dot"></span>
-              <span class="window-dot"></span>
-            </div>
-            <span class="window-title">Arch3D — Parametric Roof Studio, PBR Materials &amp; 3D Blocks</span>
-          </div>
-          <div class="gallery-img-wrapper">
-            <img src="images/arch3d-roof-framing.png" alt="Arch3D Parametric Roof Pie Menu, Material Library and 3D Block Library" class="gallery-img" loading="lazy">
-          </div>
-          <div class="gallery-info">
-            <h3 class="gallery-title">Parametric Roofs, CC0 PBR Materials &amp; 3D Block Library</h3>
-            <p class="gallery-desc">Radial pie-menu roof shape switching (Hip, Gable, Shed, Flat) alongside the built-in ambientCG/Poly Haven PBR Material Library and 3D Block Library (.skp, .glb, .gltf, .ifc).</p>
-          </div>
-        </div>
-
-        <!-- Visual 4: Free Modeling Fillet & Push/Pull -->
-        <div class="gallery-card">
-          <div class="window-header">
-            <div class="window-dots">
-              <span class="window-dot"></span>
-              <span class="window-dot"></span>
-              <span class="window-dot"></span>
-            </div>
-            <span class="window-title">Arch3D — Free Modeling Boundary Fillet &amp; Push/Pull</span>
-          </div>
-          <div class="gallery-img-wrapper">
-            <img src="images/arch3d-facade-detail.png" alt="Arch3D Free Modeling Boundary Fillet and Material/Block Libraries" class="gallery-img" loading="lazy">
-          </div>
-          <div class="gallery-info">
-            <h3 class="gallery-title">Freeform Solid Modeling, Corner Fillets &amp; Construction Guides</h3>
-            <p class="gallery-desc">Direct 3D boundary editing with live corner filleting, construction guide snapping, push/pull extrusion, and instant PBR material and block placement.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Core Capabilities Section -->
-  <section class="section" id="capabilities">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">Capabilities</div>
-        <h2 class="section-title">Practical BIM Built for Real Work</h2>
-        <p>No bloated enterprise setup, no cloud mandates, and no forced subscriptions. Just fast, dependable architectural tools with a free core.</p>
-      </div>
-
-      <div class="capabilities-list">
-        <div class="capabilities-list-row">
-          <h3 class="capabilities-list-title">Fast and Lightweight</h3>
-          <p class="capabilities-list-desc">Engineered in pure Rust with no heavy background runtimes. Launches in under a second, stays responsive with large models, and runs smoothly on ordinary laptops.</p>
-        </div>
-
-        <div class="capabilities-list-row">
-          <h3 class="capabilities-list-title">Open IFC4 Exchange</h3>
-          <p class="capabilities-list-desc">Standard ISO 10303-21 IFC4 (ReferenceView V1.2) export and import passing the official buildingSMART Validation Service with 0 errors and 0 warnings. <a href="reports/buildingsmart-ifc4-validation-report.pdf" target="_blank" rel="noopener" style="color: var(--accent, #2563eb); text-decoration: underline;">View Validation Report (PDF)</a>.</p>
-        </div>
-
-        <div class="capabilities-list-row">
-          <h3 class="capabilities-list-title">Fluid 3D Orbit &amp; Inspection</h3>
-          <p class="capabilities-list-desc">Hardware-accelerated 3D viewports with multi-pane layouts (Plan, Elevation, Section, 3D). Orbit and inspect multi-storey buildings with clean solid geometry and visual styles.</p>
-        </div>
-
-        <div class="capabilities-list-row">
-          <h3 class="capabilities-list-title">Exact Precision Snapping</h3>
-          <p class="capabilities-list-desc">Clean magnetic snaps to endpoints, wall centerlines, grid intersections, and opening jambs. Drafting feels natural, predictable, and accurate right out of the box.</p>
-        </div>
-
-        <div class="capabilities-list-row">
-          <h3 class="capabilities-list-title">DWG, DXF &amp; SketchUp Import</h3>
-          <p class="capabilities-list-desc">Directly import 2D DWG/DXF drawings and 3D SKP models. Automatically converts CAD layers into native walls, slabs, and drafting linework without extra converter tools.</p>
-        </div>
-
-        <div class="capabilities-list-row">
-          <h3 class="capabilities-list-title">Sheets &amp; Vector PDF Export</h3>
-          <p class="capabilities-list-desc">Dedicated sheet desk with free viewport placement and corner resizing. Arrange drawings at standard scales (1:50, 1:100, 1:200) and export crisp vector PDFs ready for printing.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BIM Industry LOD (Level of Development) Roadmap Section -->
-  <section class="section" id="lod">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">Industry Standard &amp; Roadmap</div>
-        <h2 class="section-title">BIM Level of Development (LOD) Specification</h2>
-        <p>Aligned with the American Institute of Architects (AIA G202) and BIMForum Level of Development framework.</p>
-      </div>
-
-      <!-- Simplified LOD Numbers Grid -->
-      <div class="lod-numbers-grid">
-        <!-- LOD 100 -->
-        <div class="lod-num-card">
-          <div class="lod-num-val">100</div>
-          <div class="lod-num-title">Conceptual Massing</div>
-          <span class="lod-num-badge">Core</span>
-        </div>
-
-        <!-- LOD 200 -->
-        <div class="lod-num-card">
-          <div class="lod-num-val">200</div>
-          <div class="lod-num-title">Schematic Assemblies</div>
-          <span class="lod-num-badge">Core</span>
-        </div>
-
-        <!-- LOD 300 -->
-        <div class="lod-num-card active">
-          <div class="lod-num-val">300</div>
-          <div class="lod-num-title">Specific Assemblies</div>
-          <span class="lod-num-badge active">Active Engine</span>
-        </div>
-
-        <!-- LOD 350 -->
-        <div class="lod-num-card active">
-          <div class="lod-num-val">350</div>
-          <div class="lod-num-title">System Interfaces</div>
-          <span class="lod-num-badge active">Active Engine</span>
-        </div>
-
-        <!-- LOD 400 -->
-        <div class="lod-num-card">
-          <div class="lod-num-val">400</div>
-          <div class="lod-num-title">Fabrication &amp; Detailing</div>
-          <span class="lod-num-badge">Planned</span>
-        </div>
-
-        <!-- LOD 500 -->
-        <div class="lod-num-card">
-          <div class="lod-num-val">500</div>
-          <div class="lod-num-title">Operations &amp; As-Built</div>
-          <span class="lod-num-badge">Roadmap</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Live Application State Matrix Section (Working vs. In Development) -->
-  <section class="section" id="status">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">Transparency &amp; Readiness</div>
-        <h2 class="section-title">Current Application State</h2>
-        <p>A transparent breakdown of production-ready features currently running in Arch3D v0.1.0 alongside features under active development and upcoming roadmap milestones.</p>
-      </div>
-
-      <div class="status-matrix-container">
-        <!-- Column 1: Fully Working & Validated -->
-        <div class="status-column col-working">
-          <div class="status-column-header">
-            <div class="status-column-title">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-              <span>Fully Working &amp; Validated</span>
-            </div>
-            <span class="status-count-badge count-working">100% Operational in Core</span>
-          </div>
-
-          <!-- Group A: 3D Kernel & Modeling -->
-          <div class="status-group">
-            <div class="status-group-title">1. Analytical Solid Geometry &amp; Modeling</div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">18 Core Architectural &amp; Structural Primitives</span>
-                <span class="status-badge working">Working</span>
-              </div>
-              <p class="status-item-desc">Walls, Columns, Beams, Slabs, Roofs (Hip, Gable, Shed, Flat), Stairs, Ramps, Railings, Curtain Walls, Doors, Windows, Ceilings, Footings, Site Toposolids, Property Lines, Building Pads, and Freeform Solids.</p>
-            </div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">Automated Joint Coordination (LOD 350)</span>
-                <span class="status-badge working">Working</span>
-              </div>
-              <p class="status-item-desc">Mitered wall corner footprints, beam-to-column analytical ray trimming, bay slab inner-face beam attachments, and hosted curtain wall hole cutouts.</p>
-            </div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">Multi-Layer Compound Assembly Stacks</span>
-                <span class="status-badge working">Working</span>
-              </div>
-              <p class="status-item-desc">Configurable compound layers with individual functions (Structure, Substrate, Thermal/Air, Finish 1, Finish 2), live thickness tracking, and automatic thermal U-value computation.</p>
-            </div>
-          </div>
-
-          <!-- Group B: Multi-View Projections -->
-          <div class="status-group">
-            <div class="status-group-title">2. Projection Engine &amp; Hardware Viewport</div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">Single Source of Truth Multi-View Projections</span>
-                <span class="status-badge working">Working</span>
-              </div>
-              <p class="status-item-desc">Floor Plans (1200mm cut plane with door swings &amp; window reveals), Reflected Ceiling Plans (RCP 600x600 grid), Elevations (N, S, E, W), Arbitrary Building Section cuts, and Axonometric 3D.</p>
-            </div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">24-bit OpenGL Hardware Z-Buffered Viewport</span>
-                <span class="status-badge working">Working</span>
-              </div>
-              <p class="status-item-desc">Pure OpenGL hardware depth testing with 4x MSAA, directional sunlight shading, polygon offset silhouettes, and translucent glazing passes.</p>
-            </div>
-          </div>
-
-          <!-- Group C: Formats & Interoperability -->
-          <div class="status-group">
-            <div class="status-group-title">3. Standards &amp; Interoperability</div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">ISO 10303-21 IFC4 STEP File Export &amp; Import</span>
-                <span class="status-badge working">Validated (0 Errors)</span>
-              </div>
-              <p class="status-item-desc">Passed all 4 buildingSMART Validation Service checks (STEP Syntax, IFC Schema, Normative IFC Rules, Industry Practices) with 0 errors and 0 warnings, standard Psets (Pset_*Common), manifold B-Reps, and IfcProjectedCRS georeferencing. <a href="reports/buildingsmart-ifc4-validation-report.pdf" target="_blank" rel="noopener" style="color: var(--accent, #2563eb); text-decoration: underline;">View Official PDF Report</a>.</p>
-            </div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">AutoCAD (.dwg / .dxf) &amp; SketchUp (.skp) Ingestion</span>
-                <span class="status-badge working">Working</span>
-              </div>
-              <p class="status-item-desc">Direct binary CAD and SketchUp mesh import with automatic conversion to native BIM walls, slabs, and freeform solids without third-party proprietary SDKs.</p>
-            </div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">Blender Live Sync &amp; WebGPU Path Tracer</span>
-                <span class="status-badge working">Working</span>
-              </div>
-              <p class="status-item-desc">Real-time socket bridge streaming to Blender Cycles/EEVEE and browser-based WebGPU path tracing studio with glTF 2.0 Binary (.glb) export.</p>
-            </div>
-          </div>
-
-          <!-- Group D: Sheets & Drafting -->
-          <div class="status-group">
-            <div class="status-group-title">4. Documentation, Snapping &amp; Sheets</div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">Sheet Layouts &amp; Multi-Page Vector PDF Export</span>
-                <span class="status-badge working">Working</span>
-              </div>
-              <p class="status-item-desc">Free viewport positioning, 4-corner resizing, standard scale viewports (1:50, 1:100, 1:200), and crisp vector PDF production.</p>
-            </div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">Universal CAD Snapping &amp; Storey Replication</span>
-                <span class="status-badge working">Working</span>
-              </div>
-              <p class="status-item-desc">Endpoint, Midpoint, Perpendicular, Center, Nearest, Ortho, Polar tracking (15°/30°/45°), Multi-Storey copy/paste, and automated structural bay framing.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Column 2: In Progress & Upcoming Roadmap -->
-        <div class="status-column col-pipeline">
-          <div class="status-column-header">
-            <div class="status-column-title">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span>In Progress &amp; Planned Milestones</span>
-            </div>
-            <span class="status-count-badge count-pipeline">Active Pipeline</span>
-          </div>
-
-          <!-- Group A: In Active Development -->
-          <div class="status-group">
-            <div class="status-group-title">1. Under Active Development (Near-Term)</div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">Native macOS &amp; Linux Desktop Builds</span>
-                <span class="status-badge live">Available</span>
-              </div>
-              <p class="status-item-desc">Windows x64 (.msi / .zip), Linux x64 (.deb / .tar.gz), macOS Universal (.dmg for Apple Silicon &amp; Intel), and WebAssembly (in-browser) are all live in Arch3D v0.2.0.</p>
-            </div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">Dynamic External Wasm Plugin Sandboxing</span>
-                <span class="status-badge progress">In Progress</span>
-              </div>
-              <p class="status-item-desc">Plugin UI manager and bundled extension bridges are complete. Dynamic runtime execution of external third-party compiled .wasm modules is actively being finalized.</p>
-            </div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">Automated Bill of Quantities (BOQ) Tabular Export</span>
-                <span class="status-badge progress">In Progress</span>
-              </div>
-              <p class="status-item-desc">Live material volume, surface area, and linear takeoffs exist in the property grid; automated tabular CSV and Excel schedule report generation is in development.</p>
-            </div>
-          </div>
-
-          <!-- Group B: Not Yet Working / LOD 400 Roadmap -->
-          <div class="status-group">
-            <div class="status-group-title">2. Not Yet Implemented (LOD 400 &amp; Advanced Plugins)</div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">Structural Rebar Reinforcement 3D Modeling</span>
-                <span class="status-badge planned">Planned (LOD 400)</span>
-              </div>
-              <p class="status-item-desc">Detailed 3D rebar cages, stirrups, column ties, and bar bending schedule tables will be introduced via specialized structural extension modules.</p>
-            </div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">Steel Connection Plates, Cleats &amp; Bolt Patterns</span>
-                <span class="status-badge planned">Planned (LOD 400)</span>
-              </div>
-              <p class="status-item-desc">Parametric fabrication detailing for steel beam-to-column connections, baseplates, anchor bolts, and gussets.</p>
-            </div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">MEP (Mechanical, Electrical, Plumbing) Systems</span>
-                <span class="status-badge planned">Planned</span>
-              </div>
-              <p class="status-item-desc">Parametric ductwork, pipe routing, electrical trays, and HVAC equipment families are not yet present in core v0.1.0.</p>
-            </div>
-          </div>
-
-          <!-- Group C: Future Enterprise Roadmap (LOD 500) -->
-          <div class="status-group">
-            <div class="status-group-title">3. Future Vision &amp; Lifecycle (LOD 500)</div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">Multi-User Real-Time Cloud Worksharing</span>
-                <span class="status-badge planned">Future</span>
-              </div>
-              <p class="status-item-desc">Arch3D currently operates as a fast, autonomous standalone desktop/web app with local file persistence. Central model multi-user server checkout is planned for future collaborative tiers.</p>
-            </div>
-
-            <div class="status-item-card">
-              <div class="status-item-header">
-                <span class="status-item-name">Laser Scan Point Cloud (.e57 / .las) Ingestion</span>
-                <span class="status-badge planned">Future (LOD 500)</span>
-              </div>
-              <p class="status-item-desc">GPU out-of-core point cloud streaming for as-built renovation modeling and field verification.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Plugins Section -->
-  <section class="section" id="plugins">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">Extensible Platform</div>
-        <h2 class="section-title">Modular Plugins &amp; Extensions</h2>
-        <p>The Arch3D Desktop App is free to use with an open-source Community Core, extended by free and optional commercial <code>.a3dp</code> plugins for specialized professional workflows.</p>
-      </div>
-
-      <div class="grid-3 reveal-stagger">
-        <div class="card">
-          <div class="card-icon" style="color: #3b82f6; background: rgba(37, 99, 235, 0.1);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-            </svg>
-          </div>
-          <h3 class="card-title">Structural &amp; Rebar Automation</h3>
-          <p class="card-desc">Advanced analytical framing, automatic rebar scheduling, and structural calculation reports tailored for engineering practice.</p>
-        </div>
-
-        <div class="card" style="border-color: rgba(0, 200, 248, 0.35);">
-          <div class="card-icon" style="color: #00c8f8; background: rgba(0, 200, 248, 0.1);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-          </div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-            <h3 class="card-title" style="margin-bottom: 0;">MuTracer WebGPU Path Tracer</h3>
-            <span style="font-size: 0.68rem; font-weight: 800; color: #f59e0b; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); padding: 2px 6px; border-radius: 4px;">EXPERIMENTAL</span>
-          </div>
-          <p class="card-desc">Real-time physically based path tracing powered by WebGPU, OpenPBR materials, and Intel OIDN denoising. Installable and reversible via the built-in Plugin Manager.</p>
-          <div style="margin-top: 14px;">
-            <a href="render.html" class="btn btn-secondary btn-sm" style="width: 100%; text-align: center;">Launch WebGPU Studio</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-icon" style="color: #10b981; background: rgba(16, 185, 129, 0.1);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-            </svg>
-          </div>
-          <h3 class="card-title">Quantity Takeoff &amp; Cost Estimation</h3>
-          <p class="card-desc">Automated Bill of Quantities (BOQ), material volume schedules, and cost databases directly linked to BIM model geometry.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Community Section -->
-  <section class="section" id="community">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">Community</div>
-        <h2 class="section-title">Open Collaboration</h2>
-        <p>Connect with architects, engineers, and contributors building an open, unencumbered BIM ecosystem.</p>
-      </div>
-
-      <div class="grid-3 reveal-stagger" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
-        <div class="card" style="border-color: rgba(255, 68, 68, 0.35);">
-          <div class="card-icon" style="color: #ff0000; background: rgba(255, 0, 0, 0.1);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-          </div>
-          <h3 class="card-title">YouTube Channel</h3>
-          <p class="card-desc">Watch BIM authoring walkthroughs, feature demonstrations, and algorithmic deep-dives on @OpenSourceArchitecture.</p>
-          <div style="margin-top: 14px;">
-            <a href="https://www.youtube.com/@OpenSourceArchitecture" target="_blank" rel="noopener" style="color: #ff4444; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; text-decoration: none;">
-              Visit YouTube Channel &rarr;
-            </a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-            </svg>
-          </div>
-          <h3 class="card-title">GitHub Discussions</h3>
-          <p class="card-desc">Share ideas, discuss feature requests, and follow architectural modeling RFCs with developers and architects worldwide.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon" style="color: #00c8f8; background: rgba(0, 200, 248, 0.1);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-          </div>
-          <h3 class="card-title">Feedback &amp; IFC Benchmarks</h3>
-          <p class="card-desc">Submit real-world IFC, DWG, and SKP test models to help expand compatibility and optimize parsing algorithms.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon" style="color: #10b981; background: rgba(16, 185, 129, 0.1);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-              <polyline points="2 17 12 22 22 17"></polyline>
-              <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
-          </div>
-          <h3 class="card-title">Open Standards Advocacy</h3>
-          <p class="card-desc">Advancing openBIM ISO 10303-21 data transparency so architects always maintain 100% ownership of their project files.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">About Arch3D</div>
-        <h2 class="section-title">Created by Dsales Architect</h2>
-        <p>Combining real-world architectural practice with AI-assisted software development to build fast, practical tools for the profession.</p>
-      </div>
-
-      <div class="creator-card">
-        <div class="creator-avatar">
-          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-        </div>
-        <div class="creator-details">
-          <h3 class="creator-name">Dsales Architect</h3>
-          <div class="creator-role">Architect & Independent Software Developer</div>
-          <p class="card-desc">
-            Architect and independent software developer based in the Philippines, building tools with modern AI coding assistance. Arch3D was created to provide a fast personal BIM tool tailored for real practice. The core application is free for everyone, with specialized professional plugins planned in the future.
-          </p>
-          <div class="creator-meta">
-            <span class="meta-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              Philippines
-            </span>
-            <span class="meta-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <a href="mailto:dsalesarchitect@gmail.com" style="color: var(--accent-cyan); text-decoration: underline;">dsalesarchitect@gmail.com</a>
-            </span>
-            <span class="meta-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-              </svg>
-              Open to Architectural & BIM Consulting
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Support & Sponsorship Section -->
-  <section class="section" id="support">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">Funding &amp; Growth</div>
-        <h2 class="section-title">Support Independent Development</h2>
-        <p>Arch3D is built on an open-source community core for the global AEC community, with free desktop builds and optional plugins. Voluntary contributions and sponsorships directly fund continuous development, IFC4 certification testing, and cross-platform native builds.</p>
-      </div>
-
-      <div class="sponsor-grid" style="max-width: 1040px; margin: 40px auto 0;">
-        <!-- Card 1: GitHub Sponsors -->
-        <div class="sponsor-card">
-          <div class="sponsor-card-body">
-            <div class="sponsor-icon" style="color: #3b82f6; background: rgba(37, 99, 235, 0.08); border-color: rgba(37, 99, 235, 0.25);">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-            </div>
-            <h3 class="sponsor-title">GitHub Sponsors</h3>
-            <p class="sponsor-desc">Support ongoing monthly development and continuous testing infrastructure directly through GitHub.</p>
-          </div>
-          <div class="sponsor-card-actions">
-            <a href="https://github.com/sponsors/dsalesarchitect" target="_blank" rel="noopener" class="btn btn-secondary" style="width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-              Sponsor on GitHub
-            </a>
-          </div>
-        </div>
-
-        <!-- Card 2: PayPal Direct Support -->
-        <div class="sponsor-card">
-          <div class="sponsor-card-body">
-            <div class="sponsor-icon" style="color: #0079c1; background: rgba(0, 121, 193, 0.08); border-color: rgba(0, 121, 193, 0.25);">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.789.789 0 0 1 .78-.654h6.58c2.404 0 4.256.55 5.503 1.636 1.258 1.096 1.776 2.68 1.54 4.707-.46 3.978-2.923 6.075-7.324 6.234l-.84.03-1.026 5.664h-3.08zm10.742-12.78c-.287-2.456-1.92-3.83-4.858-3.83H8.384l-2.03 11.23h2.646l.823-4.542h1.666c3.21 0 5.044-1.397 5.329-3.858z"/>
-              </svg>
-            </div>
-            <h3 class="sponsor-title">PayPal Donation</h3>
-            <p class="sponsor-desc">Direct one-time contribution via PayPal to fund native CAD/BIM engine engineering and open standards.</p>
-          </div>
-          <div class="sponsor-card-actions">
-            <a href="https://www.paypal.com/ncp/payment/PXBTVNQLUWF66" target="_blank" rel="noopener" class="btn btn-secondary" style="width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
-              Donate via PayPal
-            </a>
-          </div>
-        </div>
-
-        <!-- Card 3: Official YouTube Channel & Membership -->
-        <div class="sponsor-card">
-          <div class="sponsor-card-body">
-            <div class="sponsor-icon" style="color: #ff0000; background: rgba(255, 0, 0, 0.08); border-color: rgba(255, 0, 0, 0.25);">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-            </div>
-            <h3 class="sponsor-title">YouTube Membership</h3>
-            <p class="sponsor-desc">Watch dev logs and tutorials on @OpenSourceArchitecture or join the channel membership for exclusive perks.</p>
-          </div>
-          <div class="sponsor-card-actions" style="display: flex; gap: 8px;">
-            <a href="https://www.youtube.com/@OpenSourceArchitecture" target="_blank" rel="noopener" class="btn btn-secondary" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center; white-space: nowrap; font-size: 0.85rem; padding: 10px 12px;">
-              Channel
-            </a>
-            <a href="https://www.youtube.com/@OpenSourceArchitecture/join" target="_blank" rel="noopener" class="btn btn-secondary" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center; white-space: nowrap; font-size: 0.85rem; padding: 10px 12px; color: #ff5555;">
-              Join Member
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Download & Source Section -->
-  <section class="section" id="download">
-    <div class="container">
-      <div class="cta-banner">
-        <h2 class="cta-title">Get Started with Arch3D</h2>
-        <p class="cta-desc">
-          Arch3D uses an <strong>open-core</strong> model: the public Community Core is open source under <strong>GPL-3.0-or-later</strong>, while the latest Desktop Freeware Edition installers (<code>.msi</code> / <code>.deb</code> / <code>.dmg</code>) and optional commercial plugins are distributed separately. Download the standalone desktop app or compile the Community Core from source with standard Cargo.
-        </p>
-        <p class="cta-alpha-note">
-          ⚠️ <strong>Note:</strong> Arch3D is in active development stage and is not ready for production construction drawings or contract documents.
-        </p>
-
-        <div class="hero-actions" style="margin-bottom: 16px; flex-direction: column; align-items: center; gap: 12px;">
-          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-            <a href="https://www.getarchsuite.com" target="_blank" rel="noopener" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; font-size: 0.98rem;" title="Download Arch3D for Windows 11 / Windows 10 at www.getarchsuite.com">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M3 4.5L11.2 3.3V11.3H3V4.5ZM12.3 3.1L21 1.8V11.3H12.3V3.1ZM3 12.4H11.2V20.5L3 19.3V12.4ZM12.3 12.4H21V22L12.3 20.7V12.4Z"/>
-              </svg>
-              <span>Windows 11 / 10</span>
-            </a>
-            <a href="https://www.getarchsuite.com" target="_blank" rel="noopener" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; font-size: 0.98rem;" title="Download Arch3D for Linux at www.getarchsuite.com">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C9.5 2 8 3.9 8 6.5C8 7.8 8.3 8.9 8.1 9.8C7.6 11.4 5.5 13.5 5.2 16.2C5 17.8 5.6 19.2 6.8 20C6.4 20.4 6.2 21 6.5 21.4C7 22 8.7 22 9.8 21.7C10.5 21.5 11.2 21.5 12 21.5C12.8 21.5 13.5 21.5 14.2 21.7C15.3 22 17 22 17.5 21.4C17.8 21 17.6 20.4 17.2 20C18.4 19.2 19 17.8 18.8 16.2C18.5 13.5 16.4 11.4 15.9 9.8C15.7 8.9 16 7.8 16 6.5C16 3.9 14.5 2 12 2ZM10.4 6.2C10.8 6.2 11.1 6.6 11.1 7C11.1 7.4 10.8 7.8 10.4 7.8C10 7.8 9.7 7.4 9.7 7C9.7 6.6 10 6.2 10.4 6.2ZM13.6 6.2C14 6.2 14.3 6.6 14.3 7C14.3 7.4 14 7.8 13.6 7.8C13.2 7.8 12.9 7.4 12.9 7C12.9 6.6 13.2 6.2 13.6 6.2ZM12 8.2C12.9 8.2 13.7 8.7 13.7 9.2C13.7 9.7 12.6 10.2 12 10.2C11.4 10.2 10.3 9.7 10.3 9.2C10.3 8.7 11.1 8.2 12 8.2ZM12 11.6C13.6 11.6 15.3 13.4 15.5 16.1C15.6 17.7 14.7 19.1 12 19.1C9.3 19.1 8.4 17.7 8.5 16.1C8.7 13.4 10.4 11.6 12 11.6Z"/>
-              </svg>
-              <span>Linux</span>
-            </a>
-            <a href="https://www.getarchsuite.com" target="_blank" rel="noopener" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; font-size: 0.98rem;" title="Download Arch3D for macOS at www.getarchsuite.com">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.1 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
-              </svg>
-              <span>macOS</span>
-            </a>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-            <a href="app.html" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; font-size: 0.92rem;">
-              <span>Launch in Browser</span>
-            </a>
-            <a href="https://www.getarchsuite.com" target="_blank" rel="noopener" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; font-size: 0.92rem;">
-              <span>Official Website (getarchsuite.com) ↗</span>
-            </a>
-            <a href="https://www.getarchsuite.com" target="_blank" rel="noopener" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; font-size: 0.92rem;">
-              <span>All Releases at getarchsuite.com</span>
-            </a>
-            <a href="https://github.com/Archsuite/arch3d" target="_blank" rel="noopener" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; font-size: 0.92rem;">
-              <span>View on GitHub</span>
-            </a>
-          </div>
-        </div>
-        <p class="cta-support-note">
-          Supports <strong>Windows 11 &amp; Windows 10 (64-bit)</strong>, <strong>Linux x64</strong> (<code>.deb</code> / <code>.tar.gz</code>), and <strong>macOS Universal</strong> (Apple Silicon &amp; Intel <code>.dmg</code>).
-        </p>
-
-        <!-- Windows Defender / SmartScreen Notice -->
-        <div class="smartscreen-notice">
-          <div style="display: flex; align-items: flex-start; gap: 12px;">
-            <div style="background: rgba(59, 130, 246, 0.14); border-radius: 8px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.15rem;">
-              🛡️
-            </div>
-            <div>
-              <div class="smartscreen-notice-title">
-                Windows Defender / SmartScreen Notice
-              </div>
-              <p style="margin: 0 0 8px 0;">
-                As an independent project under active development, Arch3D installers and binaries are <strong>not yet digitally signed with a Microsoft EV certificate</strong>. When installing or running on Windows, Microsoft Defender SmartScreen may display: <em>"Windows protected your PC — Microsoft Defender SmartScreen prevented an unrecognized app from starting"</em>. This is normal for newly released indie desktop software.
-              </p>
-              <p class="smartscreen-notice-tip">
-                👉 <strong>How to install:</strong> Click <strong>"More info"</strong>, then click <strong>"Run anyway"</strong>. Arch3D contains zero telemetry, runs locally on your machine, and its public Community Core (GPL-3.0-or-later) is auditable on GitHub.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="brand" style="margin-bottom: 14px;">
-            <img src="logo.png" alt="Arch3D Logo" class="brand-logo-img">
-            <span>ARCH<span class="brand-accent">3D</span></span>
-          </div>
-          <p style="font-size: 0.88rem; max-width: 320px; margin-bottom: 14px;">
-            Native 64-bit architectural CAD & BIM platform engineered in clean-room Rust. Designed and maintained by Dsales Architect in the Philippines.
-          </p>
-        </div>
-
-        <div>
-          <div class="footer-col-title">Navigation</div>
-          <ul class="footer-links">
-            <li><a href="#gallery" class="footer-link">Interface Gallery</a></li>
-            <li><a href="#capabilities" class="footer-link">Capabilities</a></li>
-            <li><a href="#lod" class="footer-link">LOD Roadmap</a></li>
-            <li><a href="#status" class="footer-link">Live Status</a></li>
-            <li><a href="#plugins" class="footer-link">Plugins</a></li>
-            <li><a href="#community" class="footer-link">Community</a></li>
-            <li><a href="#about" class="footer-link">About</a></li>
-            <li><a href="#support" class="footer-link">Support</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="footer-col-title">Specifications</div>
-          <ul class="footer-links">
-            <li><a href="https://technical.buildingsmart.org/standards/ifc/" target="_blank" rel="noopener" class="footer-link">ISO 10303-21 IFC4</a></li>
-            <li><a href="#capabilities" class="footer-link">1:1 mm B-Rep Geometry</a></li>
-            <li><a href="#capabilities" class="footer-link">OpenGL Depth Testing</a></li>
-            <li><a href="#capabilities" class="footer-link">DWG/DXF Ingestion</a></li>
-            <li><a href="#capabilities" class="footer-link">SketchUp SKP Ingestion</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="footer-col-title">Community & Support</div>
-          <ul class="footer-links">
-            <li><a href="https://www.getarchsuite.com" target="_blank" rel="noopener" class="footer-link">Official Website (www.getarchsuite.com)</a></li>
-            <li><a href="https://www.youtube.com/@OpenSourceArchitecture" target="_blank" rel="noopener" class="footer-link" style="color: #ff5555;">YouTube (@OpenSourceArchitecture)</a></li>
-            <li><a href="https://www.paypal.com/ncp/payment/PXBTVNQLUWF66" target="_blank" rel="noopener" class="footer-link">PayPal Donation</a></li>
-            <li><a href="https://github.com/sponsors/dsalesarchitect" target="_blank" rel="noopener" class="footer-link">GitHub Sponsors</a></li>
-            <li><a href="https://github.com/Archsuite/arch3d" target="_blank" rel="noopener" class="footer-link">GitHub Repository</a></li>
-            <li><a href="mailto:dsalesarchitect@gmail.com" class="footer-link">dsalesarchitect@gmail.com</a></li>
-            <li><a href="https://github.com/Archsuite/arch3d/blob/main/LICENSE" target="_blank" rel="noopener" class="footer-link">Community Core: GNU GPL-3.0-or-later</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <div>© 2026 Arch3D Project • Designed by Dsales Architect (Philippines) • Community Core: GPL-3.0-or-later • Desktop App: Freeware</div>
-        <div>Ready for GitHub Pages & Cloudflare Pages</div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="app.js?v=20261202a"></script>
+  </main>
 </body>
 </html>
